@@ -59,8 +59,12 @@ The following are some ways in which the validator service can fetch the rules:
 a. **PULL**: PULL rules from datastore synchronously for every validate API call
 (Pro: Strong consistency, the changes in rules will take effect from the next API call. Con: Higher latency since a DB lookup is done every time)
 
+![](https://github.com/rajkumar90/intuit-craft/blob/master/Initial%20-%20Pull.png)
+
 b. **POLL**: Have a tool like cfg4j as part of the application which POLLS the datastore at specified intervals and binds changes to rule objects in the application
 (Pro: No need to perform DB lookup synchronously for every API call, hence much better latency. Cons: During the polling interval, the apps will not have updated rules from DB)
+
+![](https://github.com/rajkumar90/intuit-craft/blob/master/Initial%20-%20Poll.png)
 
 c. **PUSH**: Upon any modification to a rule, push changes from datastore to each instance of running application
 (Pro: No need to perform DB lookup synchronously for every API call, hence much better latency. Also, the lag from DB to APP will be relatively lesser. Con: Relatively hard to implement - May need to introduce async message queue between db and app. Needs additional messaging infra)
@@ -90,9 +94,18 @@ _1. Expose CRUD APIs for reading, modifying rules persisted in REDIS/RIAK - The 
 Pros: API can be made as robust as we need it (ability to toggle rules on and off, create, delete, etc)
 Cons: Need to build a custom UI for easy modification of rules by a non-engineering person (who may not have access to APIs)
 
+![](https://github.com/rajkumar90/intuit-craft/blob/master/With%20kv%20store.png)
+
 _2. Use github to create, edit rules_
 Pros: Built-in UI with which one can easily modify rules, easy to audit changes (commit history)
 Cons: May not be extensible, and json rule configs/Github UI may be hard to understand for a non-engineering individual
+
+![](https://github.com/rajkumar90/intuit-craft/blob/master/With%20github.png)
+
+
+# Final Architecture
+
+![](https://github.com/rajkumar90/intuit-craft/blob/master/Final%20Architecture.png)
 
 ***
 ## LOW LEVEL DESIGN
