@@ -143,7 +143,7 @@ The Predicate class in java.util.fuction has methods like 'and', 'or' which can 
 
 The following is a very rough draft for the Predicate/Rule class
 ```
-class AuditRule<T> extends java.util.function.Predicate<T> {
+abstract class AuditRule<T> extends java.util.function.Predicate<T> {
     // fieldName
     String attribute;
 
