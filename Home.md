@@ -73,7 +73,7 @@ a. **PULL**: PULL rules from datastore synchronously for every validate API call
 
 ![](https://github.com/rajkumar90/intuit-craft/blob/master/Initial%20-%20Pull.png)
 
-b. **POLL**: Have a tool like cfg4j as part of the application which POLLS the datastore at specified intervals and binds changes to rule objects in the application
+b. **POLL**: Have a tool like cfg4j as part of the application which polls the datastore at specified intervals and binds changes to rule objects in the application
 (Pro: No need to perform DB lookup synchronously for every API call, hence much better latency. Cons: During the polling interval, the apps will not have updated rules from DB)
 
 ![](https://github.com/rajkumar90/intuit-craft/blob/master/Initial%20-%20Poll.png)
@@ -141,7 +141,7 @@ Map<String, RuleCondition> ruleRegistry;
 Each attribute can have multiple rules - The Predicate object stored in the map comprises of all such rules tied together with 'and'/'or'/negation operators
 The Predicate class in java.util.fuction has methods like 'and', 'or' which can be used to combine the many rules defined for the many attributes.
 
-The following is a very rough draft for the Predicate/Rule class
+The following is a very rough draft for the Predicate/Rule class:
 ```
 abstract class AuditRule<T> extends java.util.function.Predicate<T> {
     // fieldName
