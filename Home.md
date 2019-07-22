@@ -32,13 +32,25 @@ Sample Failure Response:
       "errors": [
         {
           "errorCode": "ERR101",
-          "errorMessage": "firstName should not be empty"
+          "errorDescription": "firstName should not be empty"
+          "warningMessage": "Please ensure the first name is not blank"
+        }
+      ]
+    },
+    {
+      "fieldName": "RRSPContribution",
+      "errors": [
+        {
+          "errorCode": "ERR102",
+          "errorDescription": "RRSPContribution cannot exceed 18% of T4Incom"
+          "warningMessage": "Please double check RRSPContribution and T4Incom"
         }
       ]
     }
   ]
 }
 ```
+
 ***
 ## HIGH LEVEL DESIGN
 ### SECTION 1: How application fetches rules
