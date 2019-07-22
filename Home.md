@@ -141,6 +141,9 @@ Map<String, RuleCondition> ruleRegistry;
 Each attribute can have multiple rules - The Predicate object stored in the map comprises of all such rules tied together with 'and'/'or'/negation operators
 The Predicate class in java.util.fuction has methods like 'and', 'or' which can be used to combine the many rules defined for the many attributes.
 
+![](https://github.com/rajkumar90/intuit-craft/blob/master/Class%20Diagram.png)
+
+
 The following is a very rough draft for the Predicate/Rule class:
 ```
 abstract class AuditRule<T> extends java.util.function.Predicate<T> {
