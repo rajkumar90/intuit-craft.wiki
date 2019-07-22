@@ -196,3 +196,28 @@ For each attribute, use its jsonPath, fetch the rule/predicate from the map, and
     d. For each child of current jsonNode, recursively call step #3
 [Step 3.d can be implemented with a stack/queue instead of recursion]
 ```
+
+## APIs:
+For tax calculation audit:
+```
+POST /service/audit
+```
+
+CRUD APIs for Rules:
+```
+GET: /rules
+GET: /rules/{ruleId}
+POST: /rules
+POST: /rules/{ruleId}
+PUT: /rules
+PUT: /rules/{ruleId}
+DELETE: /rules
+DELETE: /rules/{ruleId}
+```
+
+## STEPS to Productionize the Service
+* Have multiple replicated nodes at the datastore layer
+* Have multiple instances of the application server
+* Have a load-balancer that routes incoming requests to the underlying application server instances
+* Implement authentication with JWT so that only subscribed/authenticated users can invoke the API
+* Have proper logging, monitoring, alerting, dashboards set up
