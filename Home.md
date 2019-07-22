@@ -125,8 +125,8 @@ How rules are defined/stored, Rule class structure, How rules are bound to objec
 The datastore(Riak/github) can store the all the rules defined in a single JSON document. A sample document may look like the following:
 ```
 {
-    "T4Incom": "gt 0",
-    "Input2": "gt 100 AND lt 10"
+    "T4Incom": "gt 0 | Error Message | Warning Message",
+    "Input2": "gt 100 AND lt 10 | Error Message | Warning Message"
 }
 ```
 This structure of this JSON is based on the structure of the Tax Calculation audit request payload. Multiple rules can be chained with AND/OR operators.
@@ -139,10 +139,11 @@ Map<String, RuleCondition> ruleRegistry;
 ```
 
 Each attribute can have multiple rules - The Predicate object stored in the map comprises of all such rules tied together with 'and'/'or'/negation operators
-The Predicate class in java.util.fuction has methods like 'and', 'or' which can be used to combine the many rules defined for the many attributes
+The Predicate class in java.util.fuction has methods like 'and', 'or' which can be used to combine the many rules defined for the many attributes.
 
+The following is a very rough draft for the Predicate/Rule class
 ```
-class RuleCondition extends java.util.function.Predicate {
+class AuditRule<T> extends java.util.function.Predicate<T> {
     // fieldName
     String attribute;
 
@@ -157,18 +158,38 @@ class RuleCondition extends java.util.function.Predicate {
     String errorDescription;
 
     String warningMessage;
+
+    @Overide
+    Predicate and(Predicate<T> other);
+
+    @Overide
+    Predicate or(Predicate<T> other);
 }
 ```
 
 Once the tax Calculation audit API is called with a JSON string, it needs to be parsed with a Json parser like Jackson. 
 For each attribute, use its jsonPath, fetch the rule/predicate from the map, and evaluate it against the actual value.
 
-Rule Fetcher:
+## Rule Fetcher Logic (Pseudocode):
+```
 1. Fetch the rule json from datastore
 2. Parse the rule json with Jackson json parser
-3. For each attribute: a. get the json path b. parse string representation of rule to Predicate object c. store in map with key: jsonPath :: value: Predicate
+3. For each attribute in the root jsonNode: 
+    a. get the json path 
+    b. parse string representation of rule to Predicate object 
+    c. store in map (rulesRegistry) with key: jsonPath :: value: Predicate
+    d. For each child of current jsonNode, recursively call step #3
+[Step 3.d can be implemented with a stack/queue instead of recursion]
+```
 
-Rule Executor:
+## Rule Executor Logic (Pseudocode):
+```
 1. Get request json from API
 2. Parse the rule json with Jackson json parser
-3. For each attribute: a. get the json path b. Fetch rule from the rule registry with the jsonPath as key c. Evaluate rule against the actual value in request json d. In case of mismatch, stamp the error in the response payload
+3. For each attribute in the root JsonNode: 
+    a. get the jsonPath 
+    b. Fetch rule from the rules registry with the jsonPath as key
+    c. Evaluate rule against the actual value in request json - In case of mismatch, stamp the error in the response payload
+    d. For each child of current jsonNode, recursively call step #3
+[Step 3.d can be implemented with a stack/queue instead of recursion]
+```
