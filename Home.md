@@ -205,14 +205,14 @@ POST /service/audit
 
 CRUD APIs for Rules:
 ```
-GET: /rules
-GET: /rules/{ruleId}
-POST: /rules
-POST: /rules/{ruleId}
-PUT: /rules
-PUT: /rules/{ruleId}
-DELETE: /rules
-DELETE: /rules/{ruleId}
+GET: /service/rules
+GET: /service/rules/{ruleId}
+POST: /service/rules
+POST: /service/rules/{ruleId}
+PUT: /service/rules
+PUT: /service/rules/{ruleId}
+DELETE: /service/rules
+DELETE: /service/rules/{ruleId}
 ```
 
 ## STEPS to Productionize the Service
